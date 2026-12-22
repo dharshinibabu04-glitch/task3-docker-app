@@ -1,0 +1,30 @@
+# Compose template: your app + PostgreSQL with a named volume.
+# Replace the TODOs, rename this file to docker-compose.yml, copy .env.example to .env, then:
+#   docker compose up --build        (add -d to run in the background)
+#   docker compose down              (stops; the data stays in the volume)
+#   docker compose down -v           (ALSO DELETES the volume and all the data)
+services:
+  app:
+    build: .                        # the folder that contains your Dockerfile
+    ports:
+      - "8080:8080"                 # your computer's port : the container's port
+    environment:
+      DB_HOST: db                   # the service name below; inside compose, "localhost" would be the app container itself
+      DB_PORT: "5432"
+      DB_NAME: app
+      DB_USER: app
+      DB_PASSWORD: ${POSTGRES_PASSWORD}   # read from .env (never committed)
+    depends_on:
+      - db
+
+  db:
+    image: postgres:17              # or mysql:8.4 (then change the app and the variables)
+    environment:
+      POSTGRES_DB: app
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - TODO                        # TODO: mount a NAMED volume at /var/lib/postgresql/data (for postgres:17)
+
+volumes:
+  TODO:                             # TODO: declare the named volume here (same name as above)

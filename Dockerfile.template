@@ -1,0 +1,20 @@
+# Dockerfile template for the Flask app. Replace every TODO, then rename this file to Dockerfile.
+# Build:  docker build -t myapp .        Run:  docker run -p 8080:8080 myapp
+
+# TODO 1: a slim base image with Python, for example python:3.13-slim
+FROM TODO
+
+# TODO 2: set the working folder inside the image (WORKDIR /app)
+
+# TODO 3: copy ONLY requirements.txt first, then install the dependencies:
+#         RUN pip install --no-cache-dir -r requirements.txt
+#         (Copying it before the code lets Docker reuse this step from its cache when only your code changes.)
+
+# TODO 4: copy the rest of the code (COPY . .). Your .dockerignore keeps junk and secrets out of the image.
+
+# TODO 5: document the port the app listens on (EXPOSE 8080)
+
+# TODO 6 (good practice): create a user and switch to it, so the app does not run as root.
+
+# TODO 7: start the app. Development server: CMD ["python", "app.py"]
+#         Production server (better):     CMD ["gunicorn", "-b", "0.0.0.0:8080", "app:app"]
